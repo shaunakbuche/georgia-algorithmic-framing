@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/tests-pytest-green.svg)](https://pytest.org/)
+[![tests](https://github.com/shaunakbuche/georgia-algorithmic-framing/actions/workflows/tests.yml/badge.svg)](https://github.com/shaunakbuche/georgia-algorithmic-framing/actions/workflows/tests.yml)
 
 Reproducible analysis pipeline for *"Algorithmic Framing and Voter Polarization: A Georgia Panel Study (2018–2024)."* The study investigates associations between algorithmically delivered political advertising content and electoral outcomes across four Georgia election cycles.
 

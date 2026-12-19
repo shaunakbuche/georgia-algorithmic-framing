@@ -21,12 +21,20 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-# Download required NLTK data if not present
-for resource in ["punkt", "stopwords", "wordnet", "averaged_perceptron_tagger"]:
+# Download required NLTK data if not present.
+# NLTK 3.9+ renamed two resources (punkt -> punkt_tab, tagger -> *_eng), so both
+# the old and new names are requested; whichever the installed version needs is used.
+_NLTK_RESOURCES = {
+    "punkt": "tokenizers/punkt",
+    "punkt_tab": "tokenizers/punkt_tab",
+    "stopwords": "corpora/stopwords",
+    "wordnet": "corpora/wordnet",
+    "averaged_perceptron_tagger": "taggers/averaged_perceptron_tagger",
+    "averaged_perceptron_tagger_eng": "taggers/averaged_perceptron_tagger_eng",
+}
+for resource, path in _NLTK_RESOURCES.items():
     try:
-        nltk.data.find(f"tokenizers/{resource}" if resource == "punkt"
-                       else f"corpora/{resource}" if resource in ["stopwords", "wordnet"]
-                       else f"taggers/{resource}")
+        nltk.data.find(path)
     except LookupError:
         nltk.download(resource, quiet=True)
 
