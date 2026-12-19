@@ -194,7 +194,8 @@ class TopicModeler:
 
     def get_topic_words(self, topic_id: int, num_words: int = 10) -> list:
         """Return top (word, probability) pairs for a topic."""
-        return self.model.show_topic(topic_id, num_words)
+        # gensim returns numpy float32; cast so callers get plain Python floats
+        return [(word, float(prob)) for word, prob in self.model.show_topic(topic_id, num_words)]
 
     # ------------------------------------------------------------------
     # Coherence
