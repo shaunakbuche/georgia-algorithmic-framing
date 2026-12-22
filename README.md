@@ -19,6 +19,8 @@ Reproducible analysis pipeline for *"Algorithmic Framing and Voter Polarization:
 
 Two-way fixed effects (county + year), standard errors clustered by county, N ≤ 636 county-years.
 
+The processed panel and the output tables and figures are not included in this repository. Running the pipeline below generates them.
+
 ---
 
 ## Repository Structure
@@ -57,15 +59,14 @@ georgia-algorithmic-framing/
 │   │   ├── elections/  ← Manual download required (see data/raw/elections/README.md)
 │   │   ├── ads/        ← Populated by download_ad_data.py
 │   │   └── acs/        ← Populated by prepare_acs_data.py
-│   └── processed/      ← Analysis-ready files (tracked in git)
+│   └── processed/      ← Analysis-ready files (built by the pipeline)
 │       └── README.md   ← Variable codebook
 │
 ├── models/                      ← Trained LDA model (gitignored, regenerate locally)
-├── results/
+├── results/                     ← Created when you run the pipeline
 │   ├── tables/                  ← CSV + LaTeX regression tables
 │   └── figures/                 ← PNG figures
 │
-├── notebooks/                   ← Jupyter exploration notebooks
 └── tests/                       ← pytest unit tests
     ├── test_sentiment.py
     ├── test_regression.py
